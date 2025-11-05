@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central Path Care Laboratory</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;margin:0}
+header{background:#2a3f54;color:white;text-align:center;padding:12px;font-size:22px;font-weight:bold}
+.container{max-width:600px;margin:30px auto;background:white;padding:20px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1)}
+input,textarea,button{width:100%;padding:10px;margin-top:10px;border:1px solid #ccc;border-radius:6px;font-size:16px}
+button{background:#2a3f54;color:white;cursor:pointer}
+button:hover{background:#1c2a38}
+.hidden{display:none}
+.record{background:#f9f9f9;padding:8px;border-radius:6px;margin:6px 0}
+h3{margin-top:0}
+</style>
+</head>
+<body>
+<header>CENTRAL PATH CARE LABORATORY</header>
+
+<div class="container" id="loginPanel">
+  <h3>Login</h3>
+    <input id="loginName" placeholder="Enter Name">
+      <input id="loginPass" type="password" placeholder="Enter Password">
+        <button onclick="login()">Login</button>
+        </div>
+
+        <div class="container hidden" id="adminPanel">
+          <h3>Admin Panel</h3>
+            <div><h4>Employee Collections</h4><div id="collections"></div></div>
+              <div><h4>Attendance</h4><div id="attendance"></div></div>
+                <div><h4>Customer Bookings</h4><div id="bookings"></div></div>
+                  <button onclick="clearAll()">🗑 Clear All Data</button>
+                  </div>
+
+                  <div class="container hidden" id="employeePanel">
+                    <h3>Employee Panel</h3>
+                      <input id="empName" placeholder="Enter Your Name">
+                        <button onclick="markAttendance()">Mark Attendance</button>
+                          <textarea id="empRecord" placeholder="Write collection record..."></textarea>
+                            <button onclick="submitRecord()">Submit Record</button>
+                            </div>
+
+                            <div class="container hidden" id="customerPanel">
+                              <h3>Welcome to Central Path Care Laboratory</h3>
+                                <button onclick="showBooking()">Book a Visit</button>
+                                  <div id="bookingForm" class="hidden">
+                                      <input id="custName" placeholder="Your Name">
+                                          <input id="custPhone" placeholder="Your Phone Number">
+                                              <button onclick="submitBooking()">Submit</button>
+                                                </div>
+                                                </div>
+
+                                                <script>
+                                                function save(key, data){localStorage.setItem(key,JSON.stringify(data))}
+                                                function load(key){return JSON.parse(localStorage.getItem(key)||"[]")}
+                                                function refreshAdmin(){
+                                                      const col=load("collections"),att=load("attendance"),book=load("bookings")
+                                                        document.getElementById("collections").innerHTML=col.map(c=>`<div class='record'><b>${c.name}</b>: ${c.text}<br><small>${c.time}</small></div>`).join("")
+                                                          document.getElementById("attendance").innerHTML=att.map(a=>`<div class='record'>${a.name} - ${a.time}</div>`).join("")
+                                                            document.getElementById("bookings").innerHTML=book.map(b=>`<div class='record'>${b.name} (${b.phone}) - ${b.time}</div>`).join("")
+                                                }
+                                                function login(){
+                                                      const n=document.getElementById("loginName").value.trim()
+                                                        const p=document.getElementById("loginPass").value.trim()
+                                                          if(!n||!p)return alert("Enter all fields")
+                                                            document.getElementById("loginPanel").classList.add("hidden")
+                                                              if(p==="2435"){document.getElementById("adminPanel").classList.remove("hidden");refreshAdmin()}
+                                                                else if(p==="1234"){document.getElementById("employeePanel").classList.remove("hidden")}
+                                                                  else{document.getElementById("customerPanel").classList.remove("hidden")}
+                                                }
+                                                function markAttendance(){
+                                                      const n=document.getElementById("empName").value.trim()
+                                                        if(!n)return alert("Enter name")
+                                                          const att=load("attendance")
+                                                            att.push({name:n,time:new Date().toLocaleString()})
+                                                              save("attendance",att)
+                                                                alert("Attendance marked!")
+                                                }
+                                                function submitRecord(){
+                                                      const n=document.getElementById("empName").value.trim()
+                                                        const t=document.getElementById("empRecord").value.trim()
+                                                          if(!n||!t)return alert("Fill all fields")
+                                                            const col=load("collections")
+                                                              col.push({name:n,text:t,time:new Date().toLocaleString()})
+                                                                save("collections",col)
+                                                                  document.getElementById("empRecord").value=""
+                                                                    alert("Record submitted!")
+                                                }
+                                                function showBooking(){
+                                                      document.getElementById("bookingForm").classList.remove("hidden")
+                                                }
+                                                function submitBooking(){
+                                                      const n=document.getElementById("custName").value.trim()
+                                                        const p=document.getElementById("custPhone").value.trim()
+                                                          if(!n||!p)return alert("Fill all fields")
+                                                            const b=load("bookings")
+                                                              b.push({name:n,phone:p,time:new Date().toLocaleString()})
+                                                                save("bookings",b)
+                                                                  document.getElementById("bookingForm").classList.add("hidden")
+                                                                    alert("Booking done successfully!")
+                                                }
+                                                function clearAll(){
+                                                      if(confirm("Clear all data?")){
+                                                            localStorage.removeItem("collections")
+                                                                localStorage.removeItem("attendance")
+                                                                    localStorage.removeItem("bookings")
+                                                                        refreshAdmin()
+                                                      }
+                                                }
+                                                setInterval(()=>{if(!document.getElementById("adminPanel").classList.contains("hidden"))refreshAdmin()},2000)
+                                                </script>
+                                                </body>
+                                                </html>me 
+                                                      }
+                                                }
+                                                }
+                                                }
+                                                }
+                                                }
+                                                }
+                                                }
